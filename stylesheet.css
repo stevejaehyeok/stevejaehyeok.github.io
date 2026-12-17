@@ -135,6 +135,7 @@ span.highlight {
 }
 
 .landscape-thumb {
+  display: block;
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9; /* Ensures landscape shape */
@@ -155,4 +156,39 @@ span.highlight {
   object-fit: cover;
   left: 0;
   top: 0;
+}
+
+#publications td:not([colspan]) {
+  padding: 20px;
+  vertical-align: middle;
+}
+
+#publications td:first-child:not([colspan]) {
+  width: 25%;
+}
+
+@media (max-width: 1160px) {
+  #publications .landscape-thumb {
+    transform-origin: left center;
+  }
+}
+
+@media (max-width: 640px) {
+  #publications, #publications tbody, #publications tr, #publications td {
+    display: block;
+  }
+
+  #publications td:first-child:not([colspan]) {
+    width: auto;
+    padding-bottom: 0;
+  }
+
+  #publications .landscape-thumb {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  #publications .landscape-thumb:hover {
+    transform: none;
+  }
 }
